@@ -1,0 +1,55 @@
+/* Lumenfall — page shell. The game itself is drawn on one canvas so the
+   screenshots are the game, edge to edge, with no DOM chrome in the way. */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #04100f;
+  overflow: hidden;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(1100px 620px at 50% 38%, #0b2b28 0%, #061a18 52%, #020b0a 100%);
+}
+
+#stage {
+  position: relative;
+  width: min(100vw, calc(100vh * 1.6));
+  aspect-ratio: 1280 / 800;
+  box-shadow:
+    0 30px 90px rgba(0, 0, 0, 0.75),
+    0 0 0 1px rgba(255, 209, 102, 0.16),
+    0 0 120px rgba(46, 196, 182, 0.12);
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 58%, rgba(0, 0, 0, 0.42) 100%);
+}
+
+@media (max-aspect-ratio: 1/1) {
+  #stage { width: 100vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* The canvas keeps its own gentle flicker; the page shell stays still. */
+  body { background: #04100f; }
+}
